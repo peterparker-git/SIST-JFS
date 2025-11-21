@@ -1,25 +1,36 @@
-import logo from './logo.svg';
-import './App.css';
+const user = {
+  name: "Sansa",
+  imgURL: "https://i.imgur.com/yXOvdOSs.jpg",
+  imgSize: 200,
+  imgRadius: 100,
 
-function App() {
+};
+export default function profile() {
+  const Profile = [{
+    data: 'Age :25', id: 1},
+    {data: 'b.tect IT',id: 2},
+    {data: '2023-2027',id: 3},
+  ];
+  const profileList = Profile.map(p =>
+    <li key={p.id}>
+      {p.data}
+    </li>
+  )
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <h1>{user.name}</h1>
+      <img
+        className="Avater"
+        src={user.imgURL}
+        alt={"photo of " + user.name}
+        style={{
+          width: user.imgSize,
+          height: user.imgSize,
+          borderRadius: user.imgRadius,
+        }}
+      />
+      <p>profile info</p>
+      <ul>{profileList}</ul>
+    </>
   );
 }
-
-export default App;
