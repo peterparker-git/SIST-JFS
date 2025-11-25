@@ -1,36 +1,22 @@
-const user = {
-  name: "Sansa",
-  imgURL: "https://i.imgur.com/yXOvdOSs.jpg",
-  imgSize: 200,
-  imgRadius: 100,
+import React, { useState, useEffect } from 'react';
+import './App.css';
+function CurrentTimeDisplay() {
+  const [currentTime, setCurrentTime] = useState(new Date());
 
-};
-export default function profile() {
-  const Profile = [{
-    data: 'Age :25', id: 1},
-    {data: 'b.tect IT',id: 2},
-    {data: '2023-2027',id: 3},
-  ];
-  const profileList = Profile.map(p =>
-    <li key={p.id}>
-      {p.data}
-    </li>
-  )
+  useEffect(() => {
+    const timerId = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+
+    return () => clearInterval(timerId);
+  }, []); 
+
   return (
-    <>
-      <h1>{user.name}</h1>
-      <img
-        className="Avater"
-        src={user.imgURL}
-        alt={"photo of " + user.name}
-        style={{
-          width: user.imgSize,
-          height: user.imgSize,
-          borderRadius: user.imgRadius,
-        }}
-      />
-      <p>profile info</p>
-      <ul>{profileList}</ul>
-    </>
+    <div>
+      <h1>Current Time:</h1>
+      <p>{currentTime.toLocaleTimeString()}</p>
+    </div>
   );
 }
+
+export default CurrentTimeDisplay;
